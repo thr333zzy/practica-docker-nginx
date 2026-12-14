@@ -27,6 +27,23 @@ jobs:
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/practica-docker-nginx:latest
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/practica-docker-nginx:${{ github.sha }}
 
+  render:
+    name: Desplegar en Render
+    needs: docker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar la imagen en Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+        run: |
+          curl --fail-with-body --request POST \
+            --url "https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys" \
+            --header "Authorization: Bearer ${RENDER_API_KEY}" \
+            --header "Accept: application/json" \
+            --header "Content-Type: application/json" \
+            --data "{\"imageUrl\":\"docker.io/${{ secrets.DOCKERHUB_USERNAME }}/practica-docker-nginx:${{ github.sha }}\"}"
+
   produccion:
     name: Publicar en produccion
     needs: docker

@@ -34,10 +34,11 @@ Si cambias `src/index.html`, recarga el navegador. El volumen ya apunta a ese di
 
 ## Imagen y produccion
 
-Al hacer push a `main`, GitHub Actions construye esta imagen y la publica. Tambien despliega `src/` en surge.sh.
+Al hacer push a `main`, GitHub Actions construye esta imagen, la publica en Docker Hub y despliega esa imagen en Render. Tambien publica `src/` en surge.sh.
 
 - Imagen: https://hub.docker.com/r/wensindev/practica-docker-nginx
-- Produccion: https://thr333zzy-docker-nginx.surge.sh
+- Produccion: https://practica-docker-nginx.onrender.com
+- Copia estatica: https://thr333zzy-docker-nginx.surge.sh
 
 ```bash
 docker build -t practica-docker-nginx .
@@ -51,3 +52,5 @@ Secretos del repositorio, en Settings, Secrets and variables, Actions:
 | `DOCKERHUB_USERNAME` | Usuario de Docker Hub |
 | `DOCKERHUB_TOKEN` | Access token de Docker Hub |
 | `SURGE_TOKEN` | Token para publicar en surge.sh |
+| `RENDER_API_KEY` | API key de Render |
+| `RENDER_SERVICE_ID` | Id del servicio web en Render |
