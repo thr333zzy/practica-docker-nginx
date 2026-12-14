@@ -31,3 +31,23 @@ docker compose down
 ```
 
 Si cambias `src/index.html`, recarga el navegador. El volumen ya apunta a ese directorio, no hace falta reconstruir el contenedor.
+
+## Imagen y produccion
+
+Al hacer push a `main`, GitHub Actions construye esta imagen y la publica. Tambien despliega `src/` en surge.sh.
+
+- Imagen: https://hub.docker.com/r/wensindev/practica-docker-nginx
+- Produccion: https://thr333zzy-docker-nginx.surge.sh
+
+```bash
+docker build -t practica-docker-nginx .
+docker run --rm -p 8091:80 practica-docker-nginx
+```
+
+Secretos del repositorio, en Settings, Secrets and variables, Actions:
+
+| Secreto | Uso |
+| --- | --- |
+| `DOCKERHUB_USERNAME` | Usuario de Docker Hub |
+| `DOCKERHUB_TOKEN` | Access token de Docker Hub |
+| `SURGE_TOKEN` | Token para publicar en surge.sh |
